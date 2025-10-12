@@ -1,0 +1,17 @@
+[package]
+name = "tcpstates-ebpf"
+version = "0.1.0"
+edition.workspace = true
+
+[dependencies]
+tcpstates-common = { path = "../tcpstates-common", features = ["ebpf"], default-features = false }
+
+aya-ebpf = { workspace = true }
+aya-log-ebpf = { workspace = true }
+
+[build-dependencies]
+which = { workspace = true }
+
+[[bin]]
+name = "tcpstates"
+path = "src/main.rs"
