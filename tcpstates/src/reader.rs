@@ -55,6 +55,12 @@ fn reader_loop(
     while running.load(Ordering::Relaxed) {
         match buf.read_events(&mut buffers) {
             Ok(events) => {
+                if events.lost > 0 {
+                    warn!(
+                        "perf buffer lost {} events on cpu {}",
+                        events.lost, cpu_id
+                    );
+                }
                 if events.read > 0 {
                     buffers
                         .iter()
