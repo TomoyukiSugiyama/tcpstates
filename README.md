@@ -90,35 +90,6 @@ Waiting for Ctrl-C...
 - `sudo`: Required to load eBPF programs and capture events.
 - While running, the program prints "Waiting for Ctrl-C...". Press Ctrl-C to stop.
 
-### Sample Output
-```
-ubuntu@ubuntu-2404:~$ sudo ./tcpstates
-[WARN  tcpstates] aya-log disabled: AYA_LOGS not found
-[INFO  tcpstates] Waiting for Ctrl-C...
-[INFO  tcpstates] CPU PID     TGID    COMM             TIME                                DIR  STATE       ID SRC                    DST
-[INFO  tcpstates] 0   1508414 1508414 curl             2025-10-12T23:36:21.164385472+09:00 out  SYN_SENT     2 127.0.0.1:0            127.0.0.1:80
-[INFO  tcpstates] 0   1508414 1508414 curl             2025-10-12T23:36:21.164434389+09:00 out  CLOSE        7 127.0.0.1:39480        127.0.0.1:80
-[INFO  tcpstates] 0   1508505 1508505 curl             2025-10-12T23:36:27.454182217+09:00 out  SYN_SENT     2 192.168.64.5:0         172.217.26.228:443
-[INFO  tcpstates] 0   0       0       swapper/0        2025-10-12T23:36:27.460460192+09:00 out  ESTABLISHED  1 192.168.64.5:36346     172.217.26.228:443
-[INFO  tcpstates] 0   1508505 1508505 curl             2025-10-12T23:36:27.61485921+09:00  out  FIN_WAIT1    4 192.168.64.5:36346     172.217.26.228:443
-[INFO  tcpstates] 0   0       0       swapper/0        2025-10-12T23:36:27.621559394+09:00 out  FIN_WAIT2    5 192.168.64.5:36346     172.217.26.228:443
-[INFO  tcpstates] 0   0       0       swapper/0        2025-10-12T23:36:27.621608977+09:00 out  CLOSE        7 192.168.64.5:36346     172.217.26.228:443
-[INFO  tcpstates] 0   0       0       swapper/0        2025-10-12T23:36:31.551886497+09:00 in   CLOSE_WAIT   8 192.168.64.5:22        192.168.64.1:51382
-[INFO  tcpstates] 0   1398497 1398497 sshd             2025-10-12T23:36:31.560306727+09:00 in   LAST_ACK     9 192.168.64.5:22        192.168.64.1:51382
-[INFO  tcpstates] 0   854     854     sshd             2025-10-12T23:36:31.560767937+09:00 in   CLOSE        7 192.168.64.5:22        192.168.64.1:51382
-[INFO  tcpstates] 0   0       0       swapper/0        2025-10-12T23:36:34.290099489+09:00 in   ESTABLISHED  1 192.168.64.5:22        192.168.64.1:56903
-```
-
-- `CPU`: Logical CPU that emitted the perf event.
-- `PID` / `TGID` / `COMM`: Process and thread identifiers plus the command name for the task that triggered the TCP state change.
-- `TIME`: Local timestamp (RFC3339) reconstructed from monotonic time so it aligns with wall-clock time.
-- `DIR`: Direction inferred from the SYN state and whether the ports look ephemeral (`out`, `in`, or `?`).
-- `STATE` / `ID`: TCP state label and the numeric identifier defined by the kernel (for example `CLOSE_WAIT`, `LAST_ACK`).
-- `SRC` / `DST`: Local and remote IPv4 socket addresses shown in `IP:port` form.
-- `[WARN tcpstates] aya-log disabled`: Indicates that `AYA_LOGS` is not set; logging still works.
-- Logs continue until you press Ctrl-C. Redirect the output to a file if you need to analyze it later.
-
-
 ## License
 
 With the exception of eBPF code, tcpstates is distributed under the terms
