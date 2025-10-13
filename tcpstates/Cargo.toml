@@ -21,8 +21,11 @@ tokio = { workspace = true, features = [
     "rt-multi-thread",
     "net",
     "signal",
+    "sync",
 ] }
 time = { version = "0.3.36", features = ["formatting", "macros", "local-offset"] }
+crossterm = "0.29"
+ratatui = "0.26"
 [build-dependencies]
 anyhow = { workspace = true }
 aya-build = { workspace = true }

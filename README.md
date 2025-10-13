@@ -5,6 +5,8 @@ so you can observe TCP connection lifecycle events in real time, including
 direction, state transitions, and per-socket metadata, directly from user
 space.
 
+![tcpstates demo](docs/assets/tcpstates-demo.gif)
+
 ## Prerequisites
 
 1. stable rust toolchains: `rustup toolchain install stable`
