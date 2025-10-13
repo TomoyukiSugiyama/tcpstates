@@ -37,7 +37,7 @@ pub(crate) fn restore_terminal(terminal: &mut CrosstermTerminal) -> anyhow::Resu
 pub(crate) fn draw(frame: &mut CrosstermFrame<'_>, app: &App) {
     let chunks = Layout::default()
         .direction(Direction::Vertical)
-        .constraints([Constraint::Percentage(70), Constraint::Percentage(30)])
+        .constraints([Constraint::Percentage(50), Constraint::Percentage(50)])
         .split(frame.size());
 
     draw_summary(frame, chunks[0], app);
