@@ -74,13 +74,13 @@ Copy the built `tcpstates` binary into the VM user's home directory as `~/tcpsta
 
 ## Run `tcpstates` Inside the VM
 ```
-% multipass exec ubuntu-2404 -- bash -c 'sudo RUST_LOG=info ./tcpstates'
+% multipass exec ubuntu-2404 -- bash -c 'sudo ./tcpstates'
 Waiting for Ctrl-C...
 
 or
 
 % multipass shell ubuntu-2404
-ubuntu@ubuntu-2404:~$ sudo RUST_LOG=info ./tcpstates
+ubuntu@ubuntu-2404:~$ sudo ./tcpstates
 Waiting for Ctrl-C...
 
 ```
@@ -92,7 +92,7 @@ Waiting for Ctrl-C...
 
 ### Sample Output
 ```
-ubuntu@ubuntu-2404:~$ sudo RUST_LOG=info ./tcpstates
+ubuntu@ubuntu-2404:~$ sudo ./tcpstates
 [WARN  tcpstates] aya-log disabled: AYA_LOGS not found
 [INFO  tcpstates] Waiting for Ctrl-C...
 [INFO  tcpstates] CPU PID     TGID    COMM             TIME                                DIR  STATE       ID SRC                    DST
