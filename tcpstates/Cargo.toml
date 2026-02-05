@@ -23,7 +23,7 @@ tokio = { workspace = true, features = [
     "signal",
     "sync",
 ] }
-time = { version = "0.3.36", features = ["formatting", "macros", "local-offset"] }
+time = { version = "0.3.47", features = ["formatting", "macros", "local-offset"] }
 crossterm = "0.29"
 ratatui = "0.26"
 [build-dependencies]
